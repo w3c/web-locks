@@ -206,7 +206,7 @@ Additional properties may influence scheduling, such as timeouts, fairness, and 
 ## Locks ## {#concept-lock}
 <!-- ====================================================================== -->
 
-A <dfn lt=lock-concept>lock</dfn> represents exclusive access to a shared resource.
+A <dfn lt=lock-concept>lock</dfn> represents access to a shared resource in either "{{LockMode/exclusive}}" or "{{LockMode/shared}}" mode.
 
 <div dfn-for=lock-concept>
 
