@@ -728,8 +728,8 @@ To <dfn>snapshot the lock state</dfn> for |manager| with |promise|:
     ordering of requests across different resources. For example, if
     pending lock requests A1 and A2 are made against resource A in
     that order, and pending lock requests B1 and B2 are made against
-    resource B in that order, then both «A1, A2, B1, B2» and «A1, B1,
-    A2, B2» would be possible orderings for a snapshot's pending list.
+    resource B in that order, then both «A1, A2, B1, B2» and «B1, B2,
+    A1, A2» would be possible orderings for a snapshot's pending list.
 
     No ordering guarantees exist for the snapshot of the held lock state.
 </div>
