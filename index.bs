@@ -311,7 +311,7 @@ A [=lock request=] |request| is said to be <dfn>grantable</dfn> if the following
 ## Termination of Locks ## {#termination-of-locks}
 <!-- ====================================================================== -->
 
-Whenever the [=/unloading document cleanup steps=] run with a [=/document=], [=/terminate remaining locks and requests=] with its [=/agent=].
+Whenever the [=/unloading document cleanup steps=] run with a [=/document=] |document|, [=/terminate remaining locks and requests=] with |document|'s [=/relevant agent=] and |document|'s [=/relevant settings object=]'s [=environment/id=].
 
 When an [=/agent=] terminates, [=/terminate remaining locks and requests=] with the agent.
 
@@ -319,12 +319,12 @@ Issue: This is currently only for workers and is vaguely defined, since there is
 
 <div algorithm>
 
-To <dfn>terminate remaining locks and requests</dfn> with |agent|, [=parallel queue/enqueue the following steps=] on the [=lock task queue=]:
+To <dfn>terminate remaining locks and requests</dfn> with |agent| and an optional |clientId|, [=parallel queue/enqueue the following steps=] on the [=lock task queue=]:
 
 1. For each [=lock request=] |request| with [=lock request/agent=] equal to |agent|:
-    1. [=Abort the request=] |request|.
+    1. If |clientId| was not given or |request|'s [=lock request/clientId=] equals |clientId|, then [=abort the request=] |request|.
 1. For each [=lock-concept|lock=] |lock| with [=lock-concept/agent=] equal to |agent|:
-    1. [=Release the lock=] |lock|.
+    1. If |clientId| was not given or |lock|'s [=lock-concept/clientId=] equals |clientId|, then [=release the lock=] |lock|.
 
 </div>
 
