@@ -249,7 +249,7 @@ const p1 = navigator.locks.request('resource', async lock => {
 ```
 
 The [=lock-concept/waiting promise=] is not named in the above code, but is still present as the return value from the anonymous `async` callback.
-Further note that if the callback is not `async` and returns a non-promise, the return value is wrapped in a promise that is immediately resolved; the lock will be released in an upcoming microtask, and the [=lock-concept/released promise=] will also resolve in a subsequent microtask.
+If the callback returns a non-thenable value such as `undefined`, Web IDL converts that value to an already fulfilled promise. Even in this case, the steps to release the lock and then resolve the [=lock-concept/released promise=] are queued on the [=lock task queue=].
 </div>
 
 Each [=/lock manager=] has a <dfn for="lock manager">held lock set</dfn> which is a [=/set=] of [=lock-concept|locks=].
@@ -403,7 +403,7 @@ the state of the [=lock manager=].
 
         The |name| (initial argument) is a [=resource name=] string.
 
-        The |callback| (final argument) is a [=callback function=] invoked with the {{Lock}} when granted. The lock is held until the [=lock-concept/waiting promise=] settles. If the callback returns a promise, the lock remains held while that promise is pending. If the callback returns a non-thenable value, it is converted to a fulfilled promise, so the lock is released shortly after the callback returns.
+        The |callback| (final argument) is a [=callback function=] invoked with the {{Lock}} when granted. If the callback returns a promise or another thenable, the [=lock-concept/waiting promise=] adopts its outcome. The lock remains held while the waiting promise is pending, even if the callback is not `async`. If the callback returns a non-thenable value, the lock is released asynchronously after the callback returns.
 
        The returned |promise| resolves (or rejects) with the result of the callback after the lock is released, or rejects if the request is aborted.
 
