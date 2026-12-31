@@ -403,7 +403,7 @@ the state of the [=lock manager=].
 
         The |name| (initial argument) is a [=resource name=] string.
 
-        The |callback| (final argument) is a [=callback function=] invoked with the {{Lock}} when granted. The lock is held until the [=lock-concept/waiting promise=] settles. If the callback returns a promise, the lock remains held while that promise is pending. If the callback returns a non-thenable value, it is converted to a fulfilled promise.
+        The |callback| (final argument) is a [=callback function=] invoked with the {{Lock}} when granted. The lock is held until the [=lock-concept/waiting promise=] settles. If the callback returns a promise, the lock remains held while that promise is pending. If the callback returns a non-thenable value, it is converted to a fulfilled promise, so the lock is released shortly after the callback returns.
 
        The returned |promise| resolves (or rejects) with the result of the callback after the lock is released, or rejects if the request is aborted.
 
